@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   /**
@@ -7,6 +8,8 @@ const nextConfig: NextConfig = {
    * @see https://nextjs.org/docs/app/building-your-application/deploying/static-exports
    */
   output: "export",
+
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
 
   /**
    * Set base path. This is the slug of your GitHub repository.
@@ -26,4 +29,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createMDX()(nextConfig);

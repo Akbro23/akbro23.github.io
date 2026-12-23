@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Geist_Mono, Spectral } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/nav-bar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
+});
+
+const spectral = Spectral({
+  variable: "--font-spectral",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -15,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Akbar Tokochev — Software Engineer",
+  title: "Akbar Tokochev",
   description:
     "Akbar Tokochev. Software engineer working across AI, robotics, and full-stack systems. MSc Computer Science at KIT.",
 };
@@ -28,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${figtree.variable} ${geistMono.variable} ${spectral.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"

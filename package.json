@@ -12,6 +12,9 @@
   "dependencies": {
     "@iconify-icons/basil": "^1.2.0",
     "@iconify/react": "^6.0.2",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.3",
     "@radix-ui/react-slot": "^1.2.5",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
@@ -29,6 +32,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^20.19.43",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

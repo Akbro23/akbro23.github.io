@@ -43,3 +43,6 @@ next-env.d.ts
 # superpowers working dir and local docs
 .superpowers/
 docs/
+
+# editor
+.vscode/

@@ -5,7 +5,6 @@
 // emblem, leave KalpakBackground off so the motif doesn't appear twice.
 // import RobotCore from "@/components/robot-core";
 import KalpakEmblem from "@/components/kalpak-emblem";
-import Education from "@/components/education";
 import SocialLinks from "@/components/social-links";
 import * as motion from "motion/react-client";
 
@@ -32,7 +31,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.3 }}
-          className="text-4xl font-bold tracking-tight sm:text-5xl"
+          className="font-serif text-4xl font-light tracking-tight sm:text-5xl"
         >
           Akbar Tokochev
         </motion.h1>
@@ -54,15 +53,6 @@ export default function Home() {
           className="w-full max-w-xs"
         >
           <SocialLinks compact />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.75 }}
-          className="w-full"
-        >
-          <Education />
         </motion.div>
       </main>
     </>
