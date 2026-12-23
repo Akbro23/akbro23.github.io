@@ -1,6 +1,8 @@
 // Ak-kalpak panel ornament, traced from a front-on photo of the hat,
 // rendered as dot art. Shared by KalpakBackground and KalpakEmblem.
 
+import { useSyncExternalStore } from "react";
+
 export const W = 500;
 export const H = 980; // the motif mirrors about y = H/2
 export const LEAF_TIP_X = 138; // leftmost point (the leaf's outer edge)
@@ -91,4 +93,18 @@ export function computeDots(step: number, line = LINE, taper = TAPER): [number, 
         if (y < H / 2) dots.push([x, H - y]);
       }
   return dots;
+}
+
+const cache = new Map<string, [number, number][]>();
+const NONE: [number, number][] = [];
+const subscribe = () => () => {};
+
+// Canvas is browser-only: empty on the server, cached dots on the client.
+export function useDots(step: number, line = LINE, taper = TAPER) {
+  const key = `${step},${line},${taper}`;
+  return useSyncExternalStore(
+    subscribe,
+    () => cache.get(key) ?? cache.set(key, computeDots(step, line, taper)).get(key)!,
+    () => NONE,
+  );
 }

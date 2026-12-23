@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { computeDots, H, KalpakGradient, LEAF_TIP_X, W } from "@/components/kalpak-motif";
+import { useDots, H, KalpakGradient, LEAF_TIP_X, W } from "@/components/kalpak-motif";
 
 // The kalpak ornament as a static background pair.
 // Swap with TechBackground in app/page.tsx.
@@ -10,8 +9,7 @@ const STEP = 6; // dot grid spacing, motif units
 const R = 2; // dot radius
 
 export default function KalpakBackground() {
-  const [dots, setDots] = useState<[number, number][]>([]);
-  useEffect(() => setDots(computeDots(STEP)), []);
+  const dots = useDots(STEP);
 
   const circles = dots.map(([x, y]) => (
     <circle key={`${x},${y}`} cx={x} cy={y} r={R} />

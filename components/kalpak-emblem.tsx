@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ARROW_TIP_X, computeDots, H, KalpakGradient, LEAF_TIP_X } from "@/components/kalpak-motif";
+import { ARROW_TIP_X, useDots, H, KalpakGradient, LEAF_TIP_X } from "@/components/kalpak-motif";
 
 // Hero emblem: two kalpak motifs back to back, leaf tips facing each other
 // across a centre gap and arrows pointing out. Swap with RobotCore in app/page.tsx.
@@ -18,8 +17,7 @@ const BOTTOM = 0.25; // ...and at the bottom
 const SPAN = ARROW_TIP_X - LEAF_TIP_X + GAP / 2; // centre to arrow tip
 
 export default function KalpakEmblem() {
-  const [dots, setDots] = useState<[number, number][]>([]);
-  useEffect(() => setDots(computeDots(GRID, LINE, TAPER)), []);
+  const dots = useDots(GRID, LINE, TAPER);
 
   return (
     <svg
