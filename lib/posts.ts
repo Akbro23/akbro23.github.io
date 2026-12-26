@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ComponentType } from "react";
 
-export type PostMeta = { title: string; date: string; author: string; updated?: string };
+export type PostMeta = { title: string; date: string; author: string; updated?: string; draft?: boolean };
 
 // UTC so the day never shifts by timezone.
 export const formatDate = (d: string) =>
@@ -25,5 +25,7 @@ export async function getPost(slug: string) {
 
 export async function getPosts() {
   const posts = await Promise.all((await getSlugs()).map(getPost));
-  return posts.sort((a, b) => b.meta.date.localeCompare(a.meta.date));
+  // Drafts show in `pnpm dev` only; the built site leaves them out.
+  const showDrafts = process.env.NODE_ENV !== "production";
+  return posts.filter((p) => showDrafts || !p.meta.draft).sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 }

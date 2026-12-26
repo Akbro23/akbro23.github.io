@@ -4,7 +4,7 @@ import * as motion from "motion/react-client";
 import { Icon } from "@iconify/react";
 import calendarIcon from "@iconify-icons/ph/calendar-blank";
 import clockIcon from "@iconify-icons/ph/clock";
-import { formatDate, getPost, getSlugs } from "@/lib/posts";
+import { formatDate, getPost, getPosts } from "@/lib/posts";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -13,7 +13,7 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getSlugs()).map((slug) => ({ slug }));
+  return (await getPosts()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -66,7 +66,7 @@ export default async function PostPage({ params }: Props) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, ease, delay: 0.15 }}
-        className="prose prose-lg prose-neutral max-w-none font-sans dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-code:font-normal prose-pre:font-normal prose-blockquote:font-normal prose-img:rounded-xl lg:prose-img:-mx-24 lg:prose-img:w-[calc(100%+12rem)] lg:prose-img:max-w-none">
+        className="prose prose-lg prose-neutral max-w-none font-sans dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-code:font-normal prose-pre:font-normal prose-blockquote:font-normal [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none prose-img:rounded-xl lg:prose-img:-mx-24 lg:prose-img:w-[calc(100%+12rem)] lg:prose-img:max-w-none">
         <Content />
       </motion.article>
     </main>
