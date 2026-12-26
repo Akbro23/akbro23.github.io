@@ -1,4 +1,4 @@
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ComponentType } from "react";
 
@@ -17,7 +17,10 @@ export async function getSlugs() {
 
 export async function getPost(slug: string) {
   const mod = await import(`@/content/posts/${slug}.mdx`);
-  return { slug, meta: mod.meta as PostMeta, Content: mod.default as ComponentType };
+  // shortcut: counts every word in the source (meta, image alt text too), fine for prose posts.
+  const words = (await readFile(path.join(dir, `${slug}.mdx`), "utf8")).split(/\s+/).length;
+  const readingTime = `${Math.max(1, Math.round(words / 230))} min read`;
+  return { slug, meta: mod.meta as PostMeta, readingTime, Content: mod.default as ComponentType };
 }
 
 export async function getPosts() {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@iconify/react";
+import clockIcon from "@iconify-icons/basil/clock-outline";
 import { formatDate, getPost, getSlugs } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { meta, Content } = await getPost((await params).slug);
+  const { meta, readingTime, Content } = await getPost((await params).slug);
   return (
     <main className="mx-auto w-full max-w-[42rem] px-4 pb-24 pt-24 font-serif sm:px-6 sm:pt-32">
       <Link
@@ -37,6 +39,10 @@ export default async function PostPage({ params }: Props) {
         <div className="mt-6 flex flex-col gap-1 font-mono text-xs text-muted-foreground">
           <p className="flex flex-wrap gap-x-3 gap-y-1">
             <time dateTime={meta.date}>{formatDate(meta.date)}</time>
+            <span className="inline-flex items-center gap-1">
+              <Icon icon={clockIcon} aria-hidden className="size-3.5" />
+              {readingTime}
+            </span>
             {meta.updated && (
               <span>
                 Updated <time dateTime={meta.updated}>{formatDate(meta.updated)}</time>
