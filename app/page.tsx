@@ -19,27 +19,27 @@ export default function Home() {
       {/* <KalpakBackground /> */}
       <main className="relative mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center justify-center gap-4 px-4 pb-8 pt-14 text-center sm:gap-5 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease, delay: 0.1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease }}
           className="w-full"
         >
           <KalpakEmblem />
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.3 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease }}
           className="font-serif text-4xl font-light tracking-tight sm:text-5xl"
         >
           Akbar Tokochev
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.45 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease }}
           className="max-w-[56ch] text-balance leading-relaxed text-muted-foreground"
         >
           MSc Computer Science at KIT, with experience in full-stack, AI, and
@@ -47,9 +47,9 @@ export default function Home() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 0.6 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease }}
           className="w-full max-w-xs"
         >
           <SocialLinks compact />

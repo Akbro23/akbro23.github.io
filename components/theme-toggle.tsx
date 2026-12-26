@@ -19,6 +19,7 @@ export function ThemeToggle() {
       size="icon-lg"
       onClick={toggleTheme}
       aria-label="Toggle theme"
+      className="text-muted-foreground hover:text-foreground"
     >
       {/* Display is driven by the .dark class, so there is no hydration flash. */}
       <Icon icon={sunIcon} className="size-5 dark:hidden" />

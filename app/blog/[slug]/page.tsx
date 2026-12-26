@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import * as motion from "motion/react-client";
 import { Icon } from "@iconify/react";
 import calendarIcon from "@iconify-icons/ph/calendar-blank";
 import clockIcon from "@iconify-icons/ph/clock";
 import { formatDate, getPost, getSlugs } from "@/lib/posts";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +34,12 @@ export default async function PostPage({ params }: Props) {
       >
         ← Blog
       </Link>
-      <header className="mb-12 mt-10">
+      <motion.header
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, ease }}
+        className="mb-12 mt-10"
+      >
         <h1 className="text-balance text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
           {meta.title}
         </h1>
@@ -53,10 +61,14 @@ export default async function PostPage({ params }: Props) {
           </p>
           <p>by {meta.author}</p>
         </div>
-      </header>
-      <article className="prose prose-lg prose-neutral max-w-none font-sans dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-code:font-normal prose-pre:font-normal prose-blockquote:font-normal prose-img:rounded-xl lg:prose-img:-mx-24 lg:prose-img:w-[calc(100%+12rem)] lg:prose-img:max-w-none">
+      </motion.header>
+      <motion.article
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, ease, delay: 0.15 }}
+        className="prose prose-lg prose-neutral max-w-none font-sans dark:prose-invert prose-headings:font-serif prose-headings:font-medium prose-headings:tracking-tight prose-code:font-normal prose-pre:font-normal prose-blockquote:font-normal prose-img:rounded-xl lg:prose-img:-mx-24 lg:prose-img:w-[calc(100%+12rem)] lg:prose-img:max-w-none">
         <Content />
-      </article>
+      </motion.article>
     </main>
   );
 }
