@@ -10,7 +10,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@iconify-icons/basil": "^1.2.0",
+    "@iconify-icons/ph": "^2.0.0",
     "@iconify/react": "^6.0.2",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",

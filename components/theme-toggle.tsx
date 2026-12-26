@@ -1,8 +1,8 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import sunIcon from "@iconify-icons/basil/sun-outline";
-import moonIcon from "@iconify-icons/basil/moon-outline";
+import sunIcon from "@iconify-icons/ph/sun";
+import moonIcon from "@iconify-icons/ph/moon";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 

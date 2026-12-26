@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
-import envelopeIcon from "@iconify-icons/basil/envelope-outline";
+import envelopeIcon from "@iconify-icons/ph/envelope-simple";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {

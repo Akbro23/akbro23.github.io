@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@iconify/react";
-import clockIcon from "@iconify-icons/basil/clock-outline";
+import calendarIcon from "@iconify-icons/ph/calendar-blank";
+import clockIcon from "@iconify-icons/ph/clock";
 import { formatDate, getPost, getSlugs } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { meta } = await getPost((await params).slug);
   return {
     title: `${meta.title}`,
-    description: meta.description,
     authors: [{ name: meta.author }],
   };
 }
@@ -35,10 +35,12 @@ export default async function PostPage({ params }: Props) {
         <h1 className="text-balance text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
           {meta.title}
         </h1>
-        <p className="mt-4 text-xl leading-snug text-muted-foreground">{meta.description}</p>
         <div className="mt-6 flex flex-col gap-1 font-mono text-xs text-muted-foreground">
           <p className="flex flex-wrap gap-x-3 gap-y-1">
-            <time dateTime={meta.date}>{formatDate(meta.date)}</time>
+            <span className="inline-flex items-center gap-1">
+              <Icon icon={calendarIcon} aria-hidden className="size-3.5" />
+              <time dateTime={meta.date}>{formatDate(meta.date)}</time>
+            </span>
             <span className="inline-flex items-center gap-1">
               <Icon icon={clockIcon} aria-hidden className="size-3.5" />
               {readingTime}

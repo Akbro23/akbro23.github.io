@@ -20,7 +20,6 @@ export default async function BlogIndex() {
               <h2 className="mt-1 text-2xl font-medium tracking-tight group-hover:underline group-hover:underline-offset-4">
                 {meta.title}
               </h2>
-              <p className="mt-1 text-lg text-muted-foreground">{meta.description}</p>
             </Link>
           </li>
         ))}
