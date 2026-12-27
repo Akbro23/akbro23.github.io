@@ -2,7 +2,15 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import type { ComponentType } from "react";
 
-export type PostMeta = { title: string; date: string; author: string; updated?: string; draft?: boolean };
+export type PostMeta = {
+  title: string;
+  date: string;
+  author: string;
+  updated?: string;
+  draft?: boolean;
+  /** Cover on the blog page, as a path under public/. */
+  image?: string;
+};
 
 // UTC so the day never shifts by timezone.
 export const formatDate = (d: string) =>

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   /**
@@ -29,4 +30,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createMDX()(nextConfig);
+// Turbopack needs MDX plugins as paths, not functions.
+export default createMDX({
+  options: {
+    rehypePlugins: [path.join(process.cwd(), "lib/rehype-code.mjs")],
+  },
+})(nextConfig);

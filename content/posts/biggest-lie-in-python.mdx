@@ -1,0 +1,61 @@
+import PythonExecution from "@/components/blog/python-execution";
+import PycCache from "@/components/blog/pyc-cache";
+
+export const meta = {
+  title: "Biggest Lie in Python",
+  date: "2026-12-27",
+  author: "Akbar Tokochev",
+  image: "/blog/la-tour-the-cheat.jpg",
+};
+
+![Georges de La Tour's painting The Cheat with the Ace of Diamonds: a card player hides an ace behind their back while two others exchange knowing glances](/blog/la-tour-the-cheat.jpg)
+
+Ever since I started learning programming, I've been told that Python is an interpreted language, meaning it executes programs line by line. I believed it for years. But is it actually true?
+
+We can do a quick test. What do you think this script will output?
+
+```python title="main.py" showLineNumbers
+print("Hello")
+print("World"
+```
+
+Let's go over it line by line. The first line is a `print` statement, so we expect it to output `Hello`. The second line has a missing closing bracket. So we should see `Hello`, followed by a syntax error.
+
+However, this intuition is completely wrong. Python will raise the error right away and won't even reach the first line.
+
+```ansi
+[31m  File "main.py", line 2
+    print("World"
+         ^
+SyntaxError: '(' was never closed[0m
+```
+
+Why? Because Python does not interpret your program's instructions line by line.
+
+You might argue that Python just checks the syntax before running the program. You wouldn't be wrong. But the real answer is deeper than that.
+
+### Python is compiled?
+
+Yes, you read that right. The first thing that Python does with your program is compile it, and that's when it catches syntax errors. But it doesn't compile to machine code. Instead, it produces a code object containing bytecode. The Python Virtual Machine then executes that bytecode instruction by instruction.
+
+<PythonExecution />
+
+### What do .pyc files have to do with that?
+If you've worked on larger projects with multiple Python files, you've probably noticed a `__pycache__` folder with a bunch of `.pyc` files. You may have even seen them committed and pushed to GitHub. They've always been right under your nose. But do you know what they are?
+
+Imagine a project with 100 imported modules. The first time we run the main script, Python needs to compile those 100 modules into code objects. But when we run it a second time, do we need to compile them again?
+
+That's the idea behind `.pyc` files. Python caches the code objects of imported modules in `.pyc` files and reuses them as long as the source hasn't changed. Interestingly, it does not cache the main file by default, so you won't find its `.pyc` in `__pycache__`.
+
+<PycCache />
+
+### Caveat
+What I described here is how CPython works, which is the standard and by far the most common implementation. Others, such as PyPy and Jython, are not covered and may do things differently.
+
+### Conclusion
+
+So, is Python an interpreted language? Partly. It does interpret, but what it interprets is bytecode, not your source code.
+
+And next time you see a `__pycache__` folder, you'll know that it is Python storing cached bytecode.
+
+Thanks for reading!
